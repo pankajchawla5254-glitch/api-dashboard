@@ -23,7 +23,7 @@ function App() {
 
   if (loading)
     return (
-      <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <div className="app-container" style={{ textAlign: "center", marginTop: "50px" }}>
         <h2>Loading users...</h2>
       </div>
     );
@@ -39,6 +39,7 @@ function App() {
       <h1>User Dashboard</h1>
 
       <input
+        className="search-input"
         placeholder="Search user..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}

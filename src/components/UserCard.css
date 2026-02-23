@@ -1,0 +1,12 @@
+.user-card {
+  background: #1e1e1e;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: 0.3s ease;
+}
+
+.user-card:hover {
+  background: #2a2a2a;
+  transform: scale(1.02);
+}
