@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import UserCard from "./components/UserCard";
 
 function App() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/users")
@@ -19,8 +21,18 @@ function App() {
       });
   }, []);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading)
+    return (
+      <div style={{ textAlign: "center", marginTop: "50px" }}>
+        <h2>Loading users...</h2>
+      </div>
+    );
+  if (error)
+    return (
+      <div style={{ color: "red", textAlign: "center" }}>
+        <h2>{error}</h2>
+      </div>
+    );
 
   return (
     <div>
@@ -38,13 +50,13 @@ function App() {
         .filter(user =>
           user.name.toLowerCase().includes(search.toLowerCase())
         )
-        .map((user) => (
-          <div key={user.id}>
-            <h3>{user.name}</h3>
-            <p>{user.email}</p>
-            <p>{user.address.city}</p>
-            <hr />
-          </div>
+        .map(user => (
+          <UserCard
+            key={user.id}
+            user={user}
+            selectedUser={selectedUser}
+            setSelectedUser={setSelectedUser}
+          />
         ))}
     </div>
   );
